@@ -1,0 +1,36 @@
+{
+  "gaupalikas": {
+    "annapurna": {
+      "name": "Annapurna Gaupalika, Myagdi",
+      "website": "https://annapurnamunmyagdi.gov.np",
+      "province": "Gandaki",
+      "district": "Myagdi",
+      "data_directory": "data/annapurna_summary.json",
+      "fiscal_years": ["2074/75", "2075/76", "2077/78", "2078/79", "2079/80", "2080/81", "2081/82", "2082/83", "2083/84"],
+      "total_budget_latest": "Rs 60.76 crore (FY 2082/83)",
+      "key_document": "Budget Speech 2082/83"
+    },
+    "madi": {
+      "name": "Madi Gaupalika, Kaski",
+      "website": "https://madimunkaski.gov.np",
+      "province": "Gandaki",
+      "district": "Kaski",
+      "data_directory": "data/madi/",
+      "fiscal_years": ["2074/75", "2075/76", "2077/78", "2078/79", "2079/80", "2080/81", "2081/82", "2082/83", "2083/84"],
+      "total_budget_latest": "~Rs 60.50 crore (FY 2082/83)",
+      "key_document": "Budget Speech 2082/83"
+    },
+    "machhapuchhre": {
+      "name": "Machhapuchhre Gaupalika, Kaski",
+      "website": "https://machhapuchhremun.gov.np",
+      "province": "Gandaki",
+      "district": "Kaski",
+      "data_directory": "data/machhapuchhre/",
+      "fiscal_years": ["2074/75", "2075/76", "2076/77", "2077/78", "2078/79", "2079/80", "2080/81", "2081/82", "2082/83", "2083/84"],
+      "key_document": "Red Book (MP GA PA) 2082/83"
+    }
+  },
+  "scrape_date": "2026-07-24",
+  "tool": "crawl4ai 0.9.2",
+  "note": "All three Gaupalikas are in Gandaki Province, Nepal. Data extracted from official government websites via crawl4ai. PDFs contain full budget speeches, Red Books with project-level allocations, and expenditure statements in Nepali language."
+}

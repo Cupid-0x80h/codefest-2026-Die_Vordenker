@@ -1,0 +1,96 @@
+{
+  "gaupalika": "Machhapuchhre Gaupalika, Kaski",
+  "district": "Kaski",
+  "province": "Gandaki",
+  "website": "https://machhapuchhremun.gov.np",
+  "scrape_date": "2026-07-24",
+  "tool": "crawl4ai",
+  "fiscal_years_available": [
+    "2074/75", "2075/76", "2076/77", "2077/78", "2078/79",
+    "2079/80", "2080/81", "2081/82", "2082/83", "2083/84"
+  ],
+  "budget_highlights": {
+    "FY_2074_75_2017_18": {
+      "total_expenditure_estimate": "Available (ward-level & central)",
+      "notes": "Ward-level expenditure & revenue estimates available"
+    },
+    "FY_2075_76_2018_19": {
+      "income_expenditure_statement": "Available",
+      "budget_speech": "Available"
+    },
+    "FY_2076_77_2019_20": {
+      "budget_speech": "Available",
+      "policy_programs": "Available"
+    },
+    "FY_2077_78_2020_21": {
+      "total_budget": "Available (Red Book 2077/78 - ~4.4MB PDF)",
+      "budget_speech": "Available",
+      "expenditure_upto_Chaitra": "Available (expenditure statement)",
+      "notes": "COVID-19 pandemic year"
+    },
+    "FY_2078_79_2021_22": {
+      "budget_speech": "Available",
+      "policy_programs": "Available"
+    },
+    "FY_2079_80_2022_23": {
+      "total_budget": "Available (Red Book 2079/80 - ~11.6MB PDF)",
+      "budget_speech": "Available",
+      "annual_projects_programs": "Available",
+      "policy_programs": "Available"
+    },
+    "FY_2080_81_2023_24": {
+      "total_budget": "Available (Red Book 2080/81 PDF)",
+      "budget_speech": "Available",
+      "policy_programs": "Available"
+    },
+    "FY_2081_82_2024_25": {
+      "total_budget_allocated": "Rs 2,24,00,000+ (partial - sectoral)",
+      "budget_speech": "Available",
+      "annual_policy_programs": "Available",
+      "financial_act_2081": "Available"
+    },
+    "FY_2082_83_2025_26": {
+      "total_budget": "Available (Red Book 2082/83 - ~6.7MB PDF, 1359KB text)",
+      "budget_speech": "Available",
+      "notes": "Most detailed Red Book with full project-level allocations"
+    },
+    "FY_2083_84_2026_27": {
+      "budget_speech_dated_2083_Asar_10": "Available",
+      "notes": "Latest budget speech"
+    }
+  },
+  "budget_documents_available": [
+    {"fiscal_year": "2083/84", "title": "Budget Speech 2083 Asar 10", "type": "PDF"},
+    {"fiscal_year": "2082/83", "title": "Red Book 2082/83 (MP GA PA)", "type": "PDF (6.7MB)"},
+    {"fiscal_year": "2081/82", "title": "Budget Speech 2081/82 Ashad", "type": "PDF"},
+    {"fiscal_year": "2081/82", "title": "Financial Act 2081", "type": "PDF"},
+    {"fiscal_year": "2081/82", "title": "Budget Speech 2081/82", "type": "PDF"},
+    {"fiscal_year": "2080/81", "title": "Annual Budget Policy & Programs (Red Book)", "type": "PDF"},
+    {"fiscal_year": "2079/80", "title": "Budget Speech 2079/80", "type": "PDF"},
+    {"fiscal_year": "2079/80", "title": "Policy & Programs 2079/80", "type": "PDF"},
+    {"fiscal_year": "2079/80", "title": "Red Book (Annual Budget Policy & Programs) 2079/80", "type": "PDF (11.6MB)"},
+    {"fiscal_year": "2079/80", "title": "Approved Annual Projects & Programs 2079/80", "type": "PDF"},
+    {"fiscal_year": "2078/79", "title": "Budget Speech 2078/79", "type": "PDF"},
+    {"fiscal_year": "2078/79", "title": "Policy & Programs 2078/79", "type": "PDF"},
+    {"fiscal_year": "2077/78", "title": "Budget Speech 2077/78", "type": "PDF"},
+    {"fiscal_year": "2077/78", "title": "Policy & Programs 2077/78", "type": "PDF"},
+    {"fiscal_year": "2077/78", "title": "Red Book 2077/78", "type": "PDF (4.3MB)"},
+    {"fiscal_year": "2077/78", "title": "Expenditure upto Chaitra end 2077/78", "type": "PDF"},
+    {"fiscal_year": "2076/77", "title": "Budget Speech 2076/77", "type": "PDF"},
+    {"fiscal_year": "2076/77", "title": "Policy & Programs 2076/77", "type": "PDF"},
+    {"fiscal_year": "2075/76", "title": "Income-Expenditure Statement 2075/76", "type": "PDF"},
+    {"fiscal_year": "2075/76", "title": "Budget Speech 2075/76", "type": "PDF"},
+    {"fiscal_year": "2074/75", "title": "Gaupalika Expenditure Estimate 2074/75", "type": "PDF"},
+    {"fiscal_year": "2074/75", "title": "Gaupalika Revenue Estimate 2074/75", "type": "PDF"},
+    {"fiscal_year": "2074/75", "title": "Ward-level Expenditure Estimate 2074/75", "type": "PDF"},
+    {"fiscal_year": "2074/75", "title": "Ward-level Revenue Estimate 2074/75", "type": "PDF"}
+  ],
+  "data_files": {
+    "meta": "data/machhapuchhre/meta.json",
+    "budget_table": "data/machhapuchhre/budget_table.json",
+    "raw_page": "data/machhapuchhre/raw_page.md",
+    "pdf_texts": "data/machhapuchhre/pdf_texts.json",
+    "pdfs_directory": "data/machhapuchhre/pdfs/",
+    "summary": "data/machhapuchhre/summary.json"
+  }
+}

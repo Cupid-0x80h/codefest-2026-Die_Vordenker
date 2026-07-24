@@ -1,0 +1,19 @@
+{
+  "name": "Madi Gaupalika, Kaski",
+  "base_url": "https://madimunkaski.gov.np",
+  "budget_page": "https://madimunkaski.gov.np/budget-program",
+  "scrape_date": "2026-07-24",
+  "tables_found": 1,
+  "pdfs_found": 14,
+  "fiscal_years_available": [
+    "८१/८२",
+    "७८/७९",
+    "७५/७६",
+    "७७/७८",
+    "आर्थिक वर्ष",
+    "७४/७५",
+    "८२/८३",
+    "७९/८०",
+    "८०/८१"
+  ]
+}
