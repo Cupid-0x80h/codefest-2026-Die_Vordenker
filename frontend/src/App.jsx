@@ -10,6 +10,9 @@ import { DEMO_PROJECT_ID } from './config'
 const DocumentDetailPage = lazy(() => import('./pages/DocumentDetailPage'))
 const DocumentLibraryPage = lazy(() => import('./pages/DocumentLibraryPage'))
 const ProjectPage = lazy(() => import('./pages/ProjectPage'))
+const ReportPage = lazy(() => import('./pages/ReportPage'))
+const LearnPage = lazy(() => import('./pages/LearnPage'))
+const ExplorePage = lazy(() => import('./pages/ExplorePage'))
 
 const journeyKeys = ['allocation', 'project', 'payment', 'evidence']
 const principleKeys = ['numbers', 'citations', 'anomalies']
@@ -158,6 +161,9 @@ function App() {
           <Route path="/documents" element={<DocumentLibraryPage />} />
           <Route path="/documents/:documentId" element={<DocumentDetailPage />} />
           <Route path="/projects/:projectId" element={<ProjectPage />} />
+          <Route path="/report" element={<ReportPage />} />
+          <Route path="/learn" element={<LearnPage />} />
+          <Route path="/explore" element={<ExplorePage />} />
         </Routes>
       </Suspense>
     </BrowserRouter>

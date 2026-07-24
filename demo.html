@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Budget-Darpan · नगर बजेट</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f5f7fa;color:#1a1a2e;line-height:1.5}
+header{background:#1a1a2e;color:#fff;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:1.25rem;font-weight:600}
+header h1 span{color:#e94560}
+.lang-btn{background:0;border:1px solid #555;color:#fff;padding:.3rem .8rem;border-radius:4px;cursor:pointer;font-size:.8rem}
+.lang-btn:hover{background:#333}
+.container{max-width:1200px;margin:0 auto;padding:1.5rem 2rem}
+/* search bar */
+.search-bar{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.search-bar input{flex:1;min-width:200px;padding:.6rem 1rem;border:1px solid #ddd;border-radius:6px;font-size:.9rem}
+.search-bar select{padding:.6rem;border:1px solid #ddd;border-radius:6px;font-size:.9rem;background:#fff}
+/* lg grid */
+.lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:2rem}
+.lg-card{background:#fff;border-radius:10px;padding:1.25rem;box-shadow:0 1px 4px rgba(0,0,0,.06);cursor:pointer;transition:box-shadow .15s,border .15s;border:2px solid transparent}
+.lg-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.lg-card.active{border-color:#e94560}
+.lg-card h3{font-size:1rem;margin-bottom:.25rem}
+.lg-card .type{font-size:.75rem;color:#666}
+.lg-card .total{font-size:1.1rem;font-weight:700;margin:.5rem 0;color:#1a1a2e}
+.lg-card .anomaly{display:inline-block;font-size:.7rem;padding:.15rem .5rem;border-radius:99px;margin-top:.3rem}
+.lg-card .anomaly.red{background:#fee2e2;color:#dc2626}
+.lg-card .anomaly.yellow{background:#fef9c3;color:#ca8a04}
+.lg-card .anomaly.green{background:#dcfce7;color:#16a34a}
+/* detail panel */
+.detail-panel{background:#fff;border-radius:10px;padding:1.5rem;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:2rem;display:none}
+.detail-panel.visible{display:block}
+.detail-panel h2{margin-bottom:1rem}
+.detail-panel .close{float:right;background:0;border:0;font-size:1.5rem;cursor:pointer;color:#999}
+.detail-panel .close:hover{color:#333}
+.detail-table{width:100%;border-collapse:collapse;margin-bottom:1rem}
+.detail-table th,.detail-table td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid #eee;font-size:.85rem}
+.detail-table th{background:#f8f9fa;font-weight:600}
+.detail-table .bar-cell{min-width:120px}
+.detail-table .bar{height:8px;border-radius:99px;background:#e5e7eb;overflow:hidden;position:relative}
+.detail-table .bar-fill{height:100%;border-radius:99px;transition:width .3s}
+.detail-table .bar-fill.green{background:#22c55e}
+.detail-table .bar-fill.yellow{background:#eab308}
+.detail-table .bar-fill.red{background:#ef4444}
+.flag-list{display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem}
+.flag{font-size:.8rem;padding:.3rem .6rem;border-radius:4px}
+.flag.red{background:#fee2e2;color:#dc2626}
+.flag.yellow{background:#fef9c3;color:#ca8a04}
+/* chart area */
+.chart-area{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.chart-box{flex:1;min-width:200px;background:#f8f9fa;border-radius:8px;padding:1rem}
+.chart-box h4{font-size:.85rem;margin-bottom:.5rem;color:#555}
+.bar-chart{display:flex;flex-direction:column;gap:.4rem}
+.bar-row{display:flex;align-items:center;gap:.5rem;font-size:.8rem}
+.bar-row .label{width:90px;text-align:right;flex-shrink:0}
+.bar-row .track{flex:1;height:14px;background:#e5e7eb;border-radius:99px;overflow:hidden}
+.bar-row .fill{height:100%;border-radius:99px}
+.bar-row .val{width:60px;font-size:.75rem;color:#666}
+/* chat */
+.chat-toggle{position:fixed;bottom:1.5rem;right:1.5rem;width:50px;height:50px;border-radius:50%;background:#e94560;color:#fff;border:0;font-size:1.5rem;cursor:pointer;box-shadow:0 4px 12px rgba(233,69,96,.4);z-index:99}
+.chat-box{position:fixed;bottom:5rem;right:1.5rem;width:340px;max-height:420px;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;flex-direction:column;z-index:99;overflow:hidden}
+.chat-box.open{display:flex}
+.chat-head{background:#1a1a2e;color:#fff;padding:.8rem 1rem;font-size:.9rem;font-weight:600}
+.chat-msgs{flex:1;overflow-y:auto;padding:.8rem;display:flex;flex-direction:column;gap:.5rem;min-height:200px}
+.chat-msgs .msg{max-width:85%;padding:.5rem .8rem;border-radius:8px;font-size:.85rem;line-height:1.4}
+.chat-msgs .msg.user{background:#e94560;color:#fff;align-self:flex-end}
+.chat-msgs .msg.bot{background:#f0f0f0;align-self:flex-start}
+.chat-msgs .msg.typing{background:0;align-self:flex-start;color:#999}
+.chat-input-wrap{display:flex;border-top:1px solid #eee;padding:.5rem}
+.chat-input-wrap input{flex:1;border:0;padding:.5rem;font-size:.85rem;outline:0}
+.chat-input-wrap button{background:#e94560;color:#fff;border:0;padding:.5rem 1rem;border-radius:6px;cursor:pointer;font-size:.85rem}
+.empty-state{text-align:center;padding:3rem 1rem;color:#999;font-size:.9rem}
+/* responsive */
+@media(max-width:640px){.container{padding:1rem}.lg-grid{grid-template-columns:1fr}.chat-box{width:calc(100vw - 2rem);right:1rem;bottom:5rem}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💰 Budget<span>Darpan</span> · <span class="np-hide">बजेट</span><span class="en-hide">नगर बजेट</span></h1>
+<button class="lang-btn" id="langToggle" onclick="toggleLang()">नेपाली</button>
+</header>
+
+<div class="container">
+  <div class="search-bar">
+    <input id="searchInput" placeholder="Search by LG name, sector..." oninput="renderCards()">
+    <select id="sectorFilter" onchange="renderCards()">
+      <option value="all">All Sectors</option>
+    </select>
+    <select id="fyFilter" onchange="renderCards()">
+      <option value="2081/82">2081/82</option>
+      <option value="2082/83" selected>2082/83</option>
+      <option value="2083/84">2083/84</option>
+    </select>
+  </div>
+
+  <div class="lg-grid" id="lgGrid"></div>
+
+  <div class="detail-panel" id="detailPanel"></div>
+</div>
+
+<button class="chat-toggle" id="chatToggle" onclick="toggleChat()">💬</button>
+<div class="chat-box" id="chatBox">
+  <div class="chat-head">Budget Assistant · बजेट सहायक</div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="msg bot">नमस्ते! Ask me about any LG's budget. / कुनै स्थानीय तहको बजेट सोध्नुहोस्।</div>
+  </div>
+  <div class="chat-input-wrap">
+    <input id="chatInput" placeholder="e.g. kathmandu education budget" onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()">→</button>
+  </div>
+</div>
+
+<script>
+// ponytail: hardcoded dummy data for 6 LGs, 3 FYs, 5 sectors
+const LGS = [
+  {code:'ktm',name_en:'Kathmandu',name_np:'काठमाडौं',type:'Metropolitan',type_np:'महानगरपालिका',province:'Bagmati'},
+  {code:'pkr',name_en:'Pokhara',name_np:'पोखरा',type:'Metropolitan',type_np:'महानगरपालिका',province:'Gandaki'},
+  {code:'ltp',name_en:'Lalitpur',name_np:'ललितपुर',type:'Metropolitan',type_np:'महानगरपालिका',province:'Bagmati'},
+  {code:'bkt',name_en:'Bhaktapur',name_np:'भक्तपुर',type:'Municipality',type_np:'नगरपालिका',province:'Bagmati'},
+  {code:'htd',name_en:'Hetauda',name_np:'हेटौंडा',type:'Sub-Metropolitan',type_np:'उप-महानगरपालिका',province:'Bagmati'},
+  {code:'btl',name_en:'Butwal',name_np:'बुटवल',type:'Sub-Metropolitan',type_np:'उप-महानगरपालिका',province:'Lumbini'}
+]
+// ponytail: data from news articles, approx values
+const SECTORS = [
+  {code:'infra',name_en:'Infrastructure',name_np:'पूर्वाधार'},
+  {code:'social',name_en:'Social Development',name_np:'सामाजिक विकास'},
+  {code:'econ',name_en:'Economic Development',name_np:'आर्थिक विकास'},
+  {code:'gov',name_en:'Good Governance',name_np:'सुशासन'},
+  {code:'admin',name_en:'Admin & Operations',name_np:'प्रशासन'}
+]
+const FYS = ['2081/82','2082/83','2083/84']
+
+// budget[lg][fy][sector] = {allocated,spent} (in crores, 1 crore = 10M)
+// ponytail: fake but realistic numbers
+const BUDGET = {
+  ktm:{
+    '2081/82':{infra:{a:1481,s:830},social:{a:381,s:310},econ:{a:190,s:46},gov:{a:189,s:15},admin:{a:349,s:127}},
+    '2082/83':{infra:{a:1531,s:920},social:{a:400,s:335},econ:{a:200,s:52},gov:{a:195,s:20},admin:{a:365,s:140}},
+    '2083/84':{infra:{a:1560,s:0},social:{a:410,s:0},econ:{a:210,s:0},gov:{a:200,s:0},admin:{a:378,s:0}}
+  },
+  pkr:{
+    '2081/82':{infra:{a:380,s:210},social:{a:140,s:95},econ:{a:65,s:28},gov:{a:55,s:12},admin:{a:98,s:40}},
+    '2082/83':{infra:{a:420,s:250},social:{a:155,s:108},econ:{a:72,s:32},gov:{a:60,s:15},admin:{a:110,s:48}},
+    '2083/84':{infra:{a:440,s:0},social:{a:160,s:0},econ:{a:75,s:0},gov:{a:62,s:0},admin:{a:115,s:0}}
+  },
+  ltp:{
+    '2081/82':{infra:{a:310,s:165},social:{a:125,s:82},econ:{a:55,s:20},gov:{a:48,s:10},admin:{a:82,s:35}},
+    '2082/83':{infra:{a:325,s:180},social:{a:130,s:90},econ:{a:58,s:22},gov:{a:50,s:12},admin:{a:85,s:38}},
+    '2083/84':{infra:{a:340,s:0},social:{a:135,s:0},econ:{a:60,s:0},gov:{a:52,s:0},admin:{a:88,s:0}}
+  },
+  bkt:{
+    '2081/82':{infra:{a:140,s:72},social:{a:65,s:45},econ:{a:22,s:8},gov:{a:18,s:4},admin:{a:35,s:22}},
+    '2082/83':{infra:{a:145,s:78},social:{a:68,s:48},econ:{a:24,s:9},gov:{a:18,s:5},admin:{a:36,s:24}},
+    '2083/84':{infra:{a:150,s:0},social:{a:70,s:0},econ:{a:25,s:0},gov:{a:20,s:0},admin:{a:38,s:0}}
+  },
+  htd:{
+    '2081/82':{infra:{a:165,s:44},social:{a:72,s:40},econ:{a:28,s:5},gov:{a:22,s:4},admin:{a:42,s:15}},
+    '2082/83':{infra:{a:170,s:50},social:{a:75,s:44},econ:{a:30,s:6},gov:{a:24,s:5},admin:{a:44,s:18}},
+    '2083/84':{infra:{a:180,s:0},social:{a:80,s:0},econ:{a:32,s:0},gov:{a:25,s:0},admin:{a:46,s:0}}
+  },
+  btl:{
+    '2081/82':{infra:{a:85,s:42},social:{a:38,s:24},econ:{a:15,s:6},gov:{a:12,s:3},admin:{a:22,s:10}},
+    '2082/83':{infra:{a:90,s:46},social:{a:40,s:26},econ:{a:16,s:7},gov:{a:13,s:4},admin:{a:24,s:12}},
+    '2083/84':{infra:{a:95,s:0},social:{a:42,s:0},econ:{a:17,s:0},gov:{a:14,s:0},admin:{a:25,s:0}}
+  }
+}
+
+// ponytail: anomaly detection - simple rules
+function detectAnomalies(lgCode,fy){
+  const d=BUDGET[lgCode][fy]
+  if(!d) return []
+  const totalA=Object.values(d).reduce((s,x)=>s+x.a,0)
+  const totalS=Object.values(d).reduce((s,x)=>s+(x.s||0),0)
+  const flags=[]
+  // admin bloat
+  const adminPct=d.admin.a/totalA*100
+  if(adminPct>30) flags.push({msg:`Admin ${adminPct.toFixed(1)}% of budget`,sev:'red'})
+  else if(adminPct>22) flags.push({msg:`Admin ${adminPct.toFixed(1)}% of budget`,sev:'yellow'})
+  // capital underspend
+  if(totalS>0){
+    const execPct=totalS/totalA*100
+    if(execPct<30) flags.push({msg:`Overall spending only ${execPct.toFixed(0)}%`,sev:'red'})
+    else if(execPct<45) flags.push({msg:`Overall spending ${execPct.toFixed(0)}%`,sev:'yellow'})
+  }
+  // by sector
+  for(const [sk,sv] of Object.entries(d)){
+    if(!sv.s) continue
+    const pct=sv.s/sv.a*100
+    if(pct>115) flags.push({msg:`${sk} overspent ${(pct-100).toFixed(0)}%`,sev:'red'})
+    else if(pct<20&&sv.a>20) flags.push({msg:`${sk} spent only ${pct.toFixed(0)}%`,sev:'red'})
+  }
+  return flags
+}
+
+// ponytail: language toggle via data attrs, no i18n lib
+let lang='en'
+function toggleLang(){
+  lang=lang==='en'?'np':'en'
+  document.getElementById('langToggle').textContent=lang==='en'?'नेपाली':'English'
+  renderCards()
+  const dp=document.getElementById('detailPanel')
+  if(dp.classList.contains('visible')) showDetail(dp.dataset.lg)
+}
+
+function t(en,np){return lang==='en'?en:np}
+
+function totalAlloc(lgCode,fy){
+  return Object.values(BUDGET[lgCode][fy]).reduce((s,x)=>s+x.a,0)
+}
+
+function renderCards(){
+  const q=document.getElementById('searchInput').value.toLowerCase()
+  const sec=document.getElementById('sectorFilter').value
+  const fy=document.getElementById('fyFilter').value
+  const grid=document.getElementById('lgGrid')
+  grid.innerHTML=''
+  LGS.forEach(lg=>{
+    const d=BUDGET[lg.code][fy]
+    if(!d) return
+    const total=totalAlloc(lg.code,fy)
+    const flags=detectAnomalies(lg.code,fy)
+    const worstSev=flags.length?flags.reduce((a,b)=>b.sev==='red'?'red':a,'yellow'):'green'
+    const matches=q===''||lg.name_en.toLowerCase().includes(q)||lg.name_np.includes(q)
+    if(!matches) return
+    const card=document.createElement('div')
+    card.className='lg-card'
+    card.onclick=()=>showDetail(lg.code)
+    card.innerHTML=`
+      <h3>${lang==='en'?lg.name_en:lg.name_np}</h3>
+      <div class="type">${lang==='en'?lg.type:lg.type_np} · ${lg.province}</div>
+      <div class="total">रु ${(total/100).toFixed(1)} ${t('Billion','अर्ब')}</div>
+      ${flags.length?`<span class="anomaly ${worstSev}">${flags.length} ${t('flag(s)','चिन्ह(हरू)')}</span>`:`<span class="anomaly green">${t('No flags','सामान्य')}</span>`}
+    `
+    grid.appendChild(card)
+  })
+  // populate sector filter on first load
+  if(!document.getElementById('sectorFilter').options.length>5){
+    const sel=document.getElementById('sectorFilter')
+    SECTORS.forEach(s=>{
+      const o=document.createElement('option')
+      o.value=s.code
+      o.textContent=t(s.name_en,s.name_np)
+      sel.appendChild(o)
+    })
+  }
+}
+
+function showDetail(lgCode){
+  const fy=document.getElementById('fyFilter').value
+  const d=BUDGET[lgCode][fy]
+  const lg=LGS.find(x=>x.code===lgCode)
+  if(!d||!lg) return
+  const flags=detectAnomalies(lgCode,fy)
+  const panel=document.getElementById('detailPanel')
+  panel.dataset.lg=lgCode
+  panel.className='detail-panel visible'
+  const totalA=Object.values(d).reduce((s,x)=>s+x.a,0)
+  const totalS=Object.values(d).reduce((s,x)=>s+(x.s||0),0)
+
+  let rows='',chartRows=''
+  SECTORS.forEach(s=>{
+    const v=d[s.code]
+    if(!v) return
+    const pct=v.s?(v.s/v.a*100):0
+    const barClass=pct>100?'red':pct<30?'yellow':'green'
+    const barW=Math.min(pct,100)
+    rows+=`<tr>
+      <td>${t(s.name_en,s.name_np)}</td>
+      <td>रु ${(v.a/100).toFixed(2)} ${t('B','अ')}</td>
+      <td>${v.s?`रु ${(v.s/100).toFixed(2)} ${t('B','अ')}`:'—'}</td>
+      <td>${v.s?`${pct.toFixed(0)}%`:'—'}</td>
+      <td class="bar-cell">${v.s?`<div class="bar"><div class="bar-fill ${barClass}" style="width:${barW}%"></div></div>`:'—'}</td>
+    </tr>`
+    const fillPct=totalA>0?(v.a/totalA*100):0
+    const colors=['#e94560','#0ea5e9','#f59e0b','#10b981','#8b5cf6']
+    chartRows+=`<div class="bar-row">
+      <span class="label">${t(s.name_en.slice(0,8),s.name_np.slice(0,6))}</span>
+      <div class="track"><div class="fill" style="width:${fillPct}%;background:${colors[SECTORS.indexOf(s)%5]}"></div></div>
+      <span class="val">${fillPct.toFixed(0)}%</span>
+    </div>`
+  })
+
+  let flagHtml=''
+  if(flags.length){
+    flagHtml=`<div style="margin-top:1rem"><strong>${t('Anomaly Flags','असामान्य चिन्हहरू')}:</strong><div class="flag-list">`
+    flags.forEach(f=>{flagHtml+=`<div class="flag ${f.sev}">${f.sev==='red'?'🔴':'🟡'} ${f.msg}</div>`})
+    flagHtml+=`</div></div>`
+  }
+
+  panel.innerHTML=`
+    <button class="close" onclick="closeDetail()">×</button>
+    <h2>${lang==='en'?lg.name_en:lg.name_np} · ${lang==='en'?lg.type:lg.type_np}</h2>
+    <div style="font-size:.85rem;color:#666;margin-bottom:1rem">${t('Fiscal Year','आर्थिक वर्ष')}: ${fy} ${t('Total Budget','कुल बजेट')}: रु ${(totalA/100).toFixed(2)} ${t('Billion','अर्ब')}${totalS?` · ${t('Spent','खर्च')}: रु ${(totalS/100).toFixed(2)} ${t('Billion','अर्ब')} (${(totalS/totalA*100).toFixed(0)}%)`:''}</div>
+    <div class="chart-area">
+      <div class="chart-box">
+        <h4>${t('Sector Allocation','क्षेत्रगत विनियोजन')}</h4>
+        <div class="bar-chart">${chartRows}</div>
+      </div>
+    </div>
+    <table class="detail-table">
+      <thead><tr><th>${t('Sector','क्षेत्र')}</th><th>${t('Allocated','विनियोजित')}</th><th>${t('Spent','खर्च')}</th><th>${t('Exec','कार्यान्वयन')}</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    ${flagHtml}
+  `
+}
+
+function closeDetail(){
+  document.getElementById('detailPanel').className='detail-panel'
+}
+
+function toggleChat(){
+  const box=document.getElementById('chatBox')
+  box.classList.toggle('open')
+}
+
+// ponytail: chat with keyword matching
+const CHAT_RESPONSES={
+  'kathmandu education':{lg:'ktm',sector:'social'},
+  'काठमाडौं शिक्षा':{lg:'ktm',sector:'social'},
+  'pokhara infrastructure':{lg:'pkr',sector:'infra'},
+  'पोखरा पूर्वाधार':{lg:'pkr',sector:'infra'},
+  'lalitpur health':{lg:'ltp',sector:'social'},
+  'ललितपुर स्वास्थ्य':{lg:'ltp',sector:'social'},
+  'bhaktapur budget':{lg:'bkt'},
+  'भक्तपुर बजेट':{lg:'bkt'},
+  'hetauda admin':{lg:'htd',sector:'admin'},
+  'हेटौंडा प्रशासन':{lg:'htd',sector:'admin'},
+  'butwal total':{lg:'btl'},
+  'बुटवल कुल':{lg:'btl'},
+  'fraud':{anomaly:true},
+  'धांधली':{anomaly:true},
+  'anomaly':{anomaly:true},
+  'असामान्य':{anomaly:true}
+}
+
+function sendChat(){
+  const inp=document.getElementById('chatInput')
+  const q=inp.value.trim().toLowerCase()
+  if(!q) return
+  inp.value=''
+  const msgs=document.getElementById('chatMsgs')
+  msgs.innerHTML+=`<div class="msg user">${q}</div>`
+  msgs.innerHTML+=`<div class="msg typing">${t('Thinking...','सोच्दै...')}</div>`
+  msgs.scrollTop=msgs.scrollHeight
+
+  setTimeout(()=>{
+    msgs.querySelector('.msg.typing')?.remove()
+    const fy=document.getElementById('fyFilter').value
+    let reply=t('I found this','यो पाइयो')+':<br>'
+
+    // ponytail: simple keyword matching, no weight engine in demo
+    let matched=null
+    for(const [key,val] of Object.entries(CHAT_RESPONSES)){
+      if(q.includes(key)){matched=val;break}
+    }
+
+    if(matched&&matched.anomaly){
+      const allFlags=[]
+      LGS.forEach(lg=>{
+        const f=detectAnomalies(lg.code,fy)
+        f.forEach(ff=>allFlags.push({lg:lg.name_en,...ff}))
+      })
+      const worst=allFlags.filter(f=>f.sev==='red').slice(0,3)
+      if(worst.length){
+        reply+=worst.map(f=>`🔴 ${f.lg}: ${f.msg}`).join('<br>')
+        reply+=`<br><small>${t('Check Anomaly Report tab for details.','विस्तृत जानकारीको लागि असामान्य रिपोर्ट हेर्नुहोस्।')}</small>`
+      }else{
+        reply=t('No major anomalies detected.','कुनै ठूलो असामान्यता फेला परेन।')
+      }
+    }else if(matched&&matched.lg){
+      const lg=LGS.find(x=>x.code===matched.lg)
+      const d=BUDGET[matched.lg][fy]
+      if(!d) {reply=t('No data','डाटा छैन');msgs.innerHTML+=`<div class="msg bot">${reply}</div>`;msgs.scrollTop=msgs.scrollHeight;return}
+      if(matched.sector){
+        const sv=d[matched.sector]
+        if(sv){
+          reply+=`${lang==='en'?lg.name_en:lg.name_np} — ${SECTORS.find(s=>s.code===matched.sector)?.[lang==='en'?'name_en':'name_np']}:<br>`
+          reply+=`${t('Allocated','विनियोजित')}: रु ${(sv.a/100).toFixed(2)} ${t('B','अ')}`
+          if(sv.s) reply+=`<br>${t('Spent','खर्च')}: रु ${(sv.s/100).toFixed(3)} ${t('B','अ')} (${(sv.s/sv.a*100).toFixed(0)}%)`
+        }else reply=t('No data','डाटा छैन')
+      }else{
+        const total=Object.values(d).reduce((s,x)=>s+x.a,0)
+        reply+=`${lang==='en'?lg.name_en:lg.name_np} ${t('total budget','कुल बजेट')}: रु ${(total/100).toFixed(2)} ${t('Billion','अर्ब')}`
+      }
+      reply+=`<br><small>${t('FY','आ.व')}: ${fy}</small>`
+    }else{
+      // fallback
+      reply=t('Try: "kathmandu education", "pokhara budget", "anomaly", "fraud"','यसरी सोध्नुहोस्: "काठमाडौं शिक्षा", "पोखरा बजेट", "असामान्य", "धांधली"')
+    }
+
+    msgs.innerHTML+=`<div class="msg bot">${reply}</div>`
+    msgs.scrollTop=msgs.scrollHeight
+  },400)
+}
+
+renderCards()
+</script>
+</body>
+</html>

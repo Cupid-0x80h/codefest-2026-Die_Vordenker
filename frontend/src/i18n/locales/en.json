@@ -12,6 +12,9 @@
     "label": "Primary navigation",
     "moneyTrail": "Money trail",
     "documents": "Source library",
+    "explore": "Explore data",
+    "report": "Report corruption",
+    "learn": "Learn rights",
     "principles": "Our standard",
     "status": "Build status"
   },
@@ -236,5 +239,117 @@
   "footer": {
     "description": "CodeFest 2026 · Team Die Vordenker",
     "disclaimer": "Hackathon prototype · Mock identity provider"
+  },
+  "report": {
+    "title": "Report Corruption",
+    "step": "Step {{current}} of {{total}}",
+    "previous": "Previous",
+    "next": "Next",
+    "submit": "Submit Report",
+    "submitting": "Submitting...",
+    "error": {
+      "category": "Please select a category",
+      "department": "Please select a department",
+      "district": "Please select a district",
+      "description": "Please provide a description",
+      "contactMethod": "Please select a contact method",
+      "contactInfo": "Please provide contact information"
+    },
+    "step1": {
+      "title": "What happened?",
+      "description": "Select the category that best describes your experience",
+      "ariaLabel": "Report category"
+    },
+    "step2": {
+      "title": "Where did this happen?",
+      "description": "Help us understand the location and department involved",
+      "department": "Department/Office",
+      "departmentPlaceholder": "Select department",
+      "district": "District",
+      "districtPlaceholder": "Select district",
+      "location": "Specific Location (Optional)",
+      "locationPlaceholder": "e.g., Main office, Counter 3, etc.",
+      "amount": "Amount (NPR)",
+      "amountPlaceholder": "Enter amount"
+    },
+    "step3": {
+      "title": "Tell us more",
+      "description": "Provide details about what happened. The more information, the better we can help.",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Describe what happened, when it occurred, who was involved, and any other relevant details...",
+      "evidence": "Evidence (Optional)",
+      "photo": "Upload Photo",
+      "document": "Upload Document",
+      "voice": "Voice Recording",
+      "evidenceNote": "All evidence is encrypted and stored securely. Only verified investigators can access it."
+    },
+    "step4": {
+      "title": "Privacy & Safety",
+      "description": "Choose your level of anonymity and how we can contact you if needed",
+      "anonymity": "Anonymity Level",
+      "contactMethod": "Contact Method",
+      "contactMethodPlaceholder": "Select contact method",
+      "email": "Email Address",
+      "emailPlaceholder": "your@email.com",
+      "phone": "Phone Number",
+      "phonePlaceholder": "+977-98XXXXXXXX"
+    },
+    "step5": {
+      "title": "Review & Submit",
+      "description": "Please review your report before submitting",
+      "category": "Category",
+      "department": "Department",
+      "district": "District",
+      "amount": "Amount",
+      "description": "Description",
+      "privacy": "Privacy Level",
+      "safetyTitle": "Your Safety is Our Priority",
+      "safetyDescription": "All reports are encrypted and stored securely. We follow international best practices for whistleblower protection."
+    },
+    "success": {
+      "title": "Report Submitted Successfully",
+      "description": "Thank you for your courage in reporting corruption. Your report has been securely submitted.",
+      "reportId": "Report ID",
+      "saveId": "Save this ID to track your report's progress",
+      "track": "Track Report Status",
+      "another": "Submit Another Report"
+    }
+  },
+  "learn": {
+    "title": "Know Your Rights & Stay Safe",
+    "description": "Empower yourself with knowledge about your rights, legal protections, and safety measures when fighting corruption",
+    "language": "Language",
+    "rights": "Your Rights",
+    "safety": "Safety Guide",
+    "success": "Success Stories",
+    "resources": "Resources",
+    "help": "Get Help",
+    "fileRti": "File RTI Request",
+    "legalHelp": "Find Legal Help",
+    "safetyChecklist": "Safety Checklist",
+    "beforeReporting": "Before Reporting",
+    "duringInvestigation": "During Investigation",
+    "collectiveImpact": "Collective Impact",
+    "corruptionPrevented": "Corruption Prevented",
+    "casesResolved": "Cases Resolved",
+    "successRate": "Success Rate",
+    "download": "Download",
+    "externalResources": "External Resources",
+    "governmentPortals": "Government Portals",
+    "civilSociety": "Civil Society",
+    "emergencyContacts": "Emergency Contacts",
+    "communitySupport": "Community Support",
+    "joinCommunity": "Join Community",
+    "trainingPrograms": "Training Programs",
+    "viewPrograms": "View Programs",
+    "faq": "Frequently Asked Questions",
+    "secureDevices": "Secure your digital devices",
+    "informContacts": "Inform trusted contacts",
+    "backupEvidence": "Backup evidence safely",
+    "planCommunication": "Plan communication methods",
+    "maintainAnonymity": "Maintain anonymity protocols",
+    "documentThreats": "Document any threats",
+    "stayConnected": "Stay in contact with support network",
+    "avoidRoutines": "Avoid predictable routines"
   }
 }

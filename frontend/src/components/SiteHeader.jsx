@@ -32,6 +32,9 @@ export default function SiteHeader({ compact = false }) {
           <nav aria-label={t('navigation.label')} className="hidden items-center gap-7 md:flex">
             <a className="nav-link" href="#money-trail">{t('navigation.moneyTrail')}</a>
             <Link className="nav-link" to="/documents">{t('navigation.documents')}</Link>
+            <Link className="nav-link" to="/explore">{t('navigation.explore')}</Link>
+            <Link className="nav-link" to="/report">{t('navigation.report')}</Link>
+            <Link className="nav-link" to="/learn">{t('navigation.learn')}</Link>
             <a className="nav-link" href="#principles">{t('navigation.principles')}</a>
             <a className="nav-link" href="#status">{t('navigation.status')}</a>
           </nav>
