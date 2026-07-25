@@ -1,0 +1,67 @@
+{
+  "source": "https://annapurnamunmyagdi.gov.np",
+  "scrape_date": "2026-07-24",
+  "tool": "crawl4ai",
+  "fiscal_years_covered": [
+    "2074/75", "2075/76", "2077/78", "2078/79", "2079/80",
+    "2080/81", "2081/82", "2082/83", "2083/84"
+  ],
+  "budget_highlights": {
+    "FY_2077_78_2020_21": {
+      "total_budget": "Rs 53,54,43,600 (53.54 crore)",
+      "current": "Rs 35,51,59,600 (66.33%)",
+      "capital": "Rs 18,02,84,000 (33.67%)"
+    },
+    "FY_2080_81_2023_24": {
+      "total_budget": "Rs 53,54,43,600 (53.54 crore)",
+      "current": "Rs 35,51,59,600 (66.33%)",
+      "capital": "Rs 18,02,84,000 (33.67%)"
+    },
+    "FY_2082_83_2025_26": {
+      "total_budget": "Rs 60,76,02,000 (60.76 crore)",
+      "current": "Rs 37,60,12,435 (61.88%)",
+      "capital": "Rs 23,15,90,358 (38.11%)",
+      "social_development": "Rs 27,68,52,000 (45.56%)",
+      "infrastructure": "Rs 20,96,44,000 (34.50%)",
+      "health": "Rs 5,43,44,000 (8%)",
+      "economic_development": "Rs 2,23,00,000 (3.67%)"
+    }
+  },
+  "revenue_sources_2082_83": {
+    "federal_equalization_grant": "Rs 9,32,00,000",
+    "federal_revenue_sharing": "Rs 10,59,61,000",
+    "conditional_grant": "Rs 21,82,00,000",
+    "provincial_equalization_grant": "Rs 96,16,000",
+    "provincial_special_grant": "Rs 40,00,000",
+    "supplementary_grant": "Rs 60,00,000",
+    "vehicle_tax_sharing": "Rs 1,04,98,000",
+    "internal_revenue": "Rs 2,12,75,000",
+    "carry_forward": "Rs 8,55,52,448"
+  },
+  "documents_available": [
+    {"fiscal_year": "2083/84", "title": "Budget Speech 2083/84", "type": "PDF"},
+    {"fiscal_year": "2081/82", "title": "Income-Expenditure Statement 2081/82", "type": "PDF"},
+    {"fiscal_year": "2081/82", "title": "Budget Speech 2082", "type": "PDF"},
+    {"fiscal_year": "2081/82", "title": "Budget & Programs 2082/83", "type": "PDF"},
+    {"fiscal_year": "2080/81", "title": "Budget & Programs 2081/82", "type": "PDF"},
+    {"fiscal_year": "2080/81", "title": "Economic Survey 2080/81", "type": "PDF"},
+    {"fiscal_year": "2080/81", "title": "Policy & Programs 2081/82", "type": "PDF"},
+    {"fiscal_year": "2079/80", "title": "Budget Speech 2080", "type": "PDF"},
+    {"fiscal_year": "2079/80", "title": "Budget & Programs 2080/81", "type": "PDF"},
+    {"fiscal_year": "2079/80", "title": "Proposed Income & Expenditure 2079/80", "type": "PDF"},
+    {"fiscal_year": "2078/79", "title": "Financial Act 2078/79", "type": "PDF"},
+    {"fiscal_year": "2077/78", "title": "Annual Budget Details 2078/79", "type": "PDF"},
+    {"fiscal_year": "2077/78", "title": "Budget Speech 2077/78", "type": "PDF"},
+    {"fiscal_year": "2077/78", "title": "Ward-level Plans 2077/78", "type": "PDF"},
+    {"fiscal_year": "2074/75", "title": "Education Budget 2074/75", "type": "PDF"},
+    {"fiscal_year": "2074/75", "title": "Livestock Development 2074/75", "type": "PDF"},
+    {"fiscal_year": "2074/75", "title": "Agriculture Capital Expenditure 2074/75", "type": "PDF"}
+  ],
+  "raw_data_files": {
+    "budget_program_listings": "data/annapurna_budget.json",
+    "deep_scrape": "data/annapurna_deep.json",
+    "extracted_tables": "data/annapurna_tables.json",
+    "budget_news": "data/budget_news.json",
+    "pdf_downloads": "data/pdfs/"
+  }
+}

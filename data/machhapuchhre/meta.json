@@ -1,0 +1,20 @@
+{
+  "name": "Machhapuchhre Gaupalika, Kaski",
+  "base_url": "https://machhapuchhremun.gov.np",
+  "budget_page": "https://machhapuchhremun.gov.np/budget-program",
+  "scrape_date": "2026-07-24",
+  "tables_found": 1,
+  "pdfs_found": 29,
+  "fiscal_years_available": [
+    "७८/७९",
+    "७५/७६",
+    "७७/७८",
+    "आर्थिक वर्ष",
+    "७६/७७",
+    "७४/७५",
+    "७९/८०",
+    "८०/८१",
+    "आ.व २०८२/८३",
+    "०८१।०८२"
+  ]
+}
