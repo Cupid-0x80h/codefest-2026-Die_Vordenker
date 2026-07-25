@@ -1,0 +1,56 @@
+{
+  "gaupalika": "Madi Gaupalika, Kaski",
+  "district": "Kaski",
+  "province": "Gandaki",
+  "website": "https://madimunkaski.gov.np",
+  "scrape_date": "2026-07-24",
+  "tool": "crawl4ai",
+  "fiscal_years_available": ["2074/75", "2075/76", "2077/78", "2078/79", "2079/80", "2080/81", "2081/82", "2082/83", "2083/84"],
+  "budget_highlights": {
+    "FY_2079_80_2022_23": {
+      "total_budget": "Rs 62,22,40,752 (62.22 crore)",
+      "current_expenditure": "Rs 39,89,68,752",
+      "capital_expenditure": "included in current",
+      "social_development": "Rs 32,88,60,000"
+    },
+    "FY_2081_82_2024_25": {
+      "total_estimated_income": "Rs 72,27,13,260 (72.27 crore)",
+      "internal_revenue_target": "Rs 4,02,73,000",
+      "collected_internal": "Rs 2,47,41,000",
+      "notes": "Budget speech FY 2081/82"
+    },
+    "FY_2082_83_2025_26": {
+      "total_estimated_income": "Rs 71,38,57,000 (71.38 crore)",
+      "federal_grants_and_revenue_sharing": "Rs 40,96,53,982",
+      "federal_revenue_sharing": "Rs 3,19,45,756",
+      "total_expenditure_estimate": "Rs 60,50,20,000 (60.50 crore)",
+      "provincial_special_grant": "Rs 40,00,000",
+      "provincial_supplementary": "Rs 60,00,000",
+      "notes": "Budget speech FY 2082/83"
+    },
+    "FY_2083_84_2026_27": {
+      "federal_equalization_grant": "Rs 10,22,00,000",
+      "conditional_grant": "Rs 27,69,00,000",
+      "notes": "Budget speech FY 2083/84 (preliminary)"
+    }
+  },
+  "budget_documents_available": [
+    {"fiscal_year": "2083/84", "title": "Budget Speech 2083/84", "type": "PDF"},
+    {"fiscal_year": "2082/83", "title": "Budget Speech 2082/83", "type": "PDF"},
+    {"fiscal_year": "2081/82", "title": "Budget Speech 2081/82", "type": "PDF"},
+    {"fiscal_year": "2081/82", "title": "Red Book (Annual Budget & Programs) 2081/82", "type": "PDF"},
+    {"fiscal_year": "2079/80", "title": "Budget Speech (Policy & Programs) 2079/80", "type": "PDF"},
+    {"fiscal_year": "2078/79", "title": "Budget Speech 2078/79", "type": "PDF"},
+    {"fiscal_year": "2077/78", "title": "Budget Speech 2077/78", "type": "PDF"},
+    {"fiscal_year": "2075/76", "title": "Budget Speech 2075/76", "type": "PDF"},
+    {"fiscal_year": "2074/75", "title": "Revised Budget 2074/75", "type": "PDF"}
+  ],
+  "data_files": {
+    "meta": "data/madi/meta.json",
+    "budget_table": "data/madi/budget_table.json",
+    "raw_page": "data/madi/raw_page.md",
+    "pdf_texts": "data/madi/pdf_texts.json",
+    "pdfs_directory": "data/madi/pdfs/",
+    "summary": "data/madi/summary.json"
+  }
+}
